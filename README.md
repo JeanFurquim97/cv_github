@@ -84,3 +84,21 @@ http://127.0.0.1:8000/cv/octocat
 ## Notas
 - A API consulta endpoints publicos do GitHub. Se o usuario nao existir, retorna erro 404.
 - Em erros de comunicacao com o GitHub, retorna erro 502.
+
+## Deploy no Render
+Este projeto ja inclui configuracao basica para o Render.
+
+Arquivos adicionados:
+- `render.yaml`: define o servico web, build e start commands.
+- `runtime.txt`: fixa a versao do Python.
+
+Start command usado no Render:
+```bash
+uvicorn main:app --host 0.0.0.0 --port $PORT
+```
+
+Passos resumidos:
+1. Suba o projeto para um repositorio Git.
+2. No Render, crie um novo Web Service apontando para o repositorio.
+3. O Render detecta `render.yaml` automaticamente e usa as configuracoes.
+4. Apos o deploy, o health check vai bater no endpoint `/`.
